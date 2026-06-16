@@ -1,0 +1,42 @@
+services:
+  youtube-service:
+    build: ./youtube-service
+    environment:
+      PORT: 5002
+      CORS_ORIGINS: http://localhost:8550
+    ports:
+      - "5002:5002"
+
+  backend:
+    build: ./backend-csharp
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://0.0.0.0:5000
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
+      Jwt__Key: LOCAL_DOCKER_ONLY_CHANGE_THIS_64_CHARACTER_SECRET_BEFORE_DEPLOYING_123
+      Jwt__Issuer: TbeNeonMusic
+      Jwt__Audience: TbeNeonMusicClient
+      Google__ClientId: ${GOOGLE_CLIENT_ID:-}
+      AdminSeed__Email: admin@example.com
+      AdminSeed__Password: ChangeMe123!
+      AdminSeed__DisplayName: System Admin
+      Cors__AllowedOrigins__0: http://localhost:8550
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build: ./frontend-python
+    environment:
+      BACKEND_URL: http://backend:5000
+      YOUTUBE_SERVICE_URL: http://youtube-service:5002
+      FLET_HOST: 0.0.0.0
+      FLET_PORT: 8550
+      FLET_VIEW: web
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_REDIRECT_URL: ${GOOGLE_REDIRECT_URL:-http://localhost:8550/oauth_callback}
+    depends_on:
+      - backend
+      - youtube-service
+    ports:
+      - "8550:8550"

@@ -1,0 +1,7 @@
+{
+  "BACKEND_URL": "http://localhost:5000",
+  "YOUTUBE_SERVICE_URL": "http://localhost:5002",
+  "GOOGLE_CLIENT_ID": "",
+  "GOOGLE_CLIENT_SECRET": "",
+  "GOOGLE_REDIRECT_URL": "http://localhost:8550/oauth_callback"
+}
